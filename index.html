@@ -1,0 +1,1269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FIREGAUGE — Ignite Innovation</title>
+
+  <meta name="description" content="FireGauge is an independent technology brand developing innovative software, browser technology, artificial intelligence and digital solutions.">
+
+  <meta name="keywords" content="FireGauge, FireGauge Browser, FireGauge AI, Technology, Software, Innovation">
+  <meta name="author" content="Lakshminarayana Meesala">
+  <meta name="theme-color" content="#08090c">
+
+  <style>
+    :root {
+      --bg: #08090c;
+      --surface: #101319;
+      --surface2: #151a22;
+      --orange: #ff642d;
+      --cyan: #00d9ff;
+      --white: #f5f7fa;
+      --muted: #9ba3b2;
+      --border: rgba(255,255,255,.09);
+      --radius: 18px;
+      --max-width: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: auto;
+    }
+
+    .accent {
+      color: var(--orange);
+    }
+
+    .cyan {
+      color: var(--cyan);
+    }
+
+    .section {
+      padding: 105px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .eyebrow {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 5vw, 46px);
+      margin: 12px 0;
+      letter-spacing: -1.5px;
+    }
+
+    .section-heading p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(8,9,12,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .brand img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    .brand span {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #c5cad3;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .nav-contact {
+      padding: 10px 18px;
+      border: 1px solid var(--orange);
+      border-radius: 8px;
+      color: var(--orange) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 125px 0 80px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 45%, rgba(255,100,45,.13), transparent 40%),
+        radial-gradient(ellipse at 10% 90%, rgba(0,217,255,.08), transparent 35%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 850px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 8px 15px;
+      border: 1px solid rgba(255,100,45,.35);
+      border-radius: 30px;
+      color: #ff956f;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+      background: rgba(255,100,45,.07);
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 9vw, 94px);
+      line-height: 1.08;
+      letter-spacing: -5px;
+      font-weight: 900;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(100deg, #ff572b, #ffad55);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      max-width: 630px;
+      color: #aeb5c1;
+      font-size: 17px;
+      margin: 27px 0 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 25px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #090909;
+    }
+
+    .btn-primary:hover {
+      background: #ff875b;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(255,100,45,.2);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .hero-bottom {
+      margin-top: 75px;
+      display: flex;
+      gap: 35px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 32px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 17px;
+    }
+
+    .about-panel {
+      background: linear-gradient(145deg, #151b24, #0d1016);
+      border: 1px solid var(--border);
+      padding: 38px;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-panel::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: rgba(0,217,255,.08);
+      filter: blur(60px);
+      right: -40px;
+      bottom: -50px;
+    }
+
+    .about-panel h3 {
+      font-size: 23px;
+      margin-bottom: 15px;
+    }
+
+    .about-panel p {
+      color: var(--muted);
+    }
+
+    /* PRODUCTS */
+
+    .products {
+      background: #0b0e13;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: .35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255,100,45,.55);
+      box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    }
+
+    .product-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,100,45,.12);
+      color: var(--orange);
+      font-size: 25px;
+      margin-bottom: 23px;
+    }
+
+    .product-card:nth-child(even) .product-icon {
+      background: rgba(0,217,255,.1);
+      color: var(--cyan);
+    }
+
+    .product-card h3 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 30px;
+      background: rgba(255,180,65,.09);
+      color: #ffc36b;
+      border: 1px solid rgba(255,180,65,.2);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    /* VISION */
+
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .vision-card {
+      padding: 35px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .vision-card h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .vision-card p {
+      color: var(--muted);
+    }
+
+    .vision-line {
+      width: 45px;
+      height: 3px;
+      background: var(--orange);
+      margin-bottom: 23px;
+    }
+
+    /* FOUNDER */
+
+    .founder {
+      background: #0b0e13;
+    }
+
+    .founder-card {
+      max-width: 800px;
+      margin: auto;
+      padding: 45px;
+      text-align: center;
+      background: linear-gradient(145deg, #151b24, #0d1016);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+
+    .founder-avatar {
+      width: 105px;
+      height: 105px;
+      margin: 0 auto 25px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--orange), #a82e15);
+      font-size: 35px;
+      font-weight: 900;
+      color: white;
+    }
+
+    .founder-card h3 {
+      font-size: 29px;
+      margin-bottom: 5px;
+    }
+
+    .founder-role {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .founder-card p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: auto;
+    }
+
+    /* INNOVATION */
+
+    .innovation-content {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .innovation-content h3 {
+      font-size: clamp(28px, 5vw, 43px);
+      margin: 15px 0;
+    }
+
+    .innovation-content p {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background:
+        radial-gradient(ellipse at center, rgba(255,100,45,.09), transparent 65%),
+        #0b0e13;
+    }
+
+    .contact-card {
+      max-width: 700px;
+      margin: auto;
+      text-align: center;
+      padding: 45px 25px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: rgba(16,19,25,.8);
+    }
+
+    .contact-card h3 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .email-link {
+      color: var(--cyan);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    /* LEGAL */
+
+    .legal-content {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .legal-content h3 {
+      font-size: 25px;
+      margin: 35px 0 12px;
+      color: white;
+    }
+
+    .legal-content p,
+    .legal-content li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .legal-content ul {
+      padding-left: 25px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 55px 0 25px;
+      background: #07080b;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 320px;
+      margin-top: 17px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 15px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin: 9px 0;
+      transition: .3s;
+    }
+
+    .footer-column a:hover {
+      color: var(--orange);
+    }
+
+    .copyright {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      text-align: center;
+      color: #777f8c;
+      font-size: 12px;
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 850px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: #0c0f14;
+        border-bottom: 1px solid var(--border);
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .section {
+        padding: 75px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .product-grid,
+      .vision-grid,
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+
+      .product-card,
+      .vision-card {
+        padding: 26px;
+      }
+
+      .founder-card {
+        padding: 30px 20px;
+      }
+
+      .hero-bottom {
+        gap: 15px;
+        margin-top: 45px;
+      }
+
+      .brand {
+        font-size: 19px;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+
+    <a href="#home" class="brand" aria-label="FireGauge home">
+      <!-- Add the founder-supplied logo as assets/firegauge-logo.png -->
+      <img
+        src="assets/firegauge-logo.png"
+        alt="FireGauge logo"
+        onerror="this.style.display='none'"
+      >
+      FIRE<span>GAUGE</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="navLinks">
+      ☰
+    </button>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#founder">Founder</a></li>
+        <li><a href="#innovation">Innovation</a></li>
+        <li><a href="#contact" class="nav-contact">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="hero-label">
+          INDEPENDENT TECHNOLOGY BRAND · INDIA & WORLDWIDE
+        </div>
+
+        <h1>
+          IGNITE<br>
+          <span>INNOVATION.</span>
+        </h1>
+
+        <p class="hero-description">
+          Building innovative software, browser technology,
+          artificial intelligence and digital solutions
+          designed to make everyday digital experiences simpler.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#products" class="btn btn-primary">
+            Explore Products →
+          </a>
+
+          <a href="#about" class="btn btn-outline">
+            Discover FireGauge
+          </a>
+        </div>
+
+        <div class="hero-bottom">
+          <span>✦ Technology</span>
+          <span>✦ Innovation</span>
+          <span>✦ Digital Solutions</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="section" id="about">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">Who We Are</span>
+        <h2>About <span class="accent">FireGauge</span></h2>
+        <p>
+          An independent technology brand focused on
+          building useful and accessible digital products.
+        </p>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-text reveal">
+          <h3>
+            Technology that moves
+            <span class="accent">ideas forward.</span>
+          </h3>
+
+          <p>
+            FireGauge is an independent technology brand
+            focused on software development, browser technology,
+            artificial intelligence and digital innovation.
+          </p>
+
+          <p>
+            Our goal is to explore new ideas and develop
+            technology products that improve everyday digital
+            experiences through simplicity, usefulness and
+            reliability.
+          </p>
+
+          <p>
+            FireGauge is currently a startup project.
+            Our products and technologies are being developed
+            progressively.
+          </p>
+        </div>
+
+        <div class="about-panel reveal">
+          <h3>Our Approach</h3>
+          <p>
+            We believe technology should be accessible,
+            practical and designed around real user needs.
+            We focus on thoughtful development, continuous
+            improvement and transparent product progress.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+
+  <section class="section products" id="products">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">Our Ecosystem</span>
+        <h2>Products & <span class="accent">Technology</span></h2>
+        <p>
+          Exploring different areas of technology through
+          a growing ecosystem of FireGauge projects.
+        </p>
+      </div>
+
+      <div class="product-grid">
+
+        <article class="product-card reveal">
+          <div class="product-icon">◉</div>
+          <h3>FireGauge Browser</h3>
+          <p>
+            A browser technology project focused on modern
+            browsing experiences, smart browsing features
+            and advanced download management.
+          </p>
+          <span class="status">UNDER DEVELOPMENT</span>
+        </article>
+
+        <article class="product-card reveal">
+          <div class="product-icon">✧</div>
+          <h3>FireGauge AI</h3>
+          <p>
+            An artificial intelligence project exploring
+            AI-powered assistance, voice interaction
+            and intelligent digital tools.
+          </p>
+          <span class="status">PLANNED / UNDER DEVELOPMENT</span>
+        </article>
+
+        <article class="product-card reveal">
+          <div class="product-icon">⇩</div>
+          <h3>FireGauge Universal Download Engine</h3>
+          <p>
+            Download management technology focused on
+            file handling, download organization and
+            reliable downloading.
+          </p>
+          <span class="status">UNDER DEVELOPMENT</span>
+        </article>
+
+        <article class="product-card reveal">
+          <div class="product-icon">⌘</div>
+          <h3>FireGauge Software</h3>
+          <p>
+            A developing collection of software concepts
+            covering Android applications, productivity
+            utilities and useful digital tools.
+          </p>
+          <span class="status">PLANNED</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION AND MISSION -->
+
+  <section class="section" id="vision">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">Our Direction</span>
+        <h2>Vision & <span class="accent">Mission</span></h2>
+      </div>
+
+      <div class="vision-grid">
+
+        <article class="vision-card reveal">
+          <div class="vision-line"></div>
+          <h3>Our Vision</h3>
+          <p>
+            To build innovative, intelligent and accessible
+            technology that improves everyday digital
+            experiences.
+          </p>
+        </article>
+
+        <article class="vision-card reveal">
+          <div class="vision-line"></div>
+          <h3>Our Mission</h3>
+          <p>
+            To develop useful, reliable and user-friendly
+            technology products through thoughtful innovation
+            and continuous improvement.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+
+  <section class="section founder" id="founder">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">Leadership</span>
+        <h2>Meet the <span class="accent">Founder</span></h2>
+      </div>
+
+      <div class="founder-card reveal">
+
+        <div class="founder-avatar" aria-hidden="true">LM</div>
+
+        <h3>Lakshminarayana Meesala</h3>
+
+        <div class="founder-role">
+          FOUNDER & CEO
+        </div>
+
+        <p>
+          Founder of FireGauge, an independent technology
+          brand focused on developing software, browser
+          technology, artificial intelligence and
+          digital solutions.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INNOVATION -->
+
+  <section class="section" id="innovation">
+    <div class="container">
+
+      <div class="innovation-content reveal">
+
+        <span class="eyebrow">Innovation & Development</span>
+
+        <h3>
+          Ideas today.<br>
+          <span class="accent">Technology tomorrow.</span>
+        </h3>
+
+        <p>
+          FireGauge is an evolving startup project.
+          We are focused on researching, designing,
+          developing and improving technology products.
+          Product availability and features will be
+          communicated transparently as development progresses.
+        </p>
+
+        <a href="#contact" class="btn btn-primary">
+          Connect With FireGauge
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="section contact" id="contact">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h2>Contact <span class="accent">FireGauge</span></h2>
+        <p>
+          For general enquiries, collaboration discussions
+          and communication.
+        </p>
+      </div>
+
+      <div class="contact-card reveal">
+
+        <h3>Let's Connect.</h3>
+
+        <p>
+          Reach out to the FireGauge team through our
+          official email address.
+        </p>
+
+        <a class="email-link"
+           href="mailto:firegaugestudio@gmail.com">
+          firegaugestudio@gmail.com
+        </a>
+
+        <div style="margin-top:28px">
+          <a href="mailto:firegaugestudio@gmail.com"
+             class="btn btn-primary">
+            Send an Email →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY POLICY -->
+
+  <section class="section" id="privacy">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Legal Information</span>
+        <h2>Privacy <span class="accent">Policy</span></h2>
+      </div>
+
+      <div class="legal-content">
+
+        <p>
+          <strong>Last updated: December 1, 2026</strong>
+        </p>
+
+        <h3>1. Introduction</h3>
+        <p>
+          This Privacy Policy explains the general privacy
+          approach for the FireGauge official website.
+        </p>
+
+        <h3>2. Information Collection</h3>
+        <p>
+          This static website does not intentionally provide
+          account registration, user tracking or a data
+          collection form. If you contact FireGauge by email,
+          information you include in your message will be
+          processed through your email service.
+        </p>
+
+        <h3>3. Cookies</h3>
+        <p>
+          This website does not intentionally use analytics
+          or advertising cookies. Hosting providers and
+          browsers may process technical information as
+          part of delivering website content.
+        </p>
+
+        <h3>4. Third-Party Services</h3>
+        <p>
+          External services, if added in the future, may
+          have their own privacy policies and practices.
+        </p>
+
+        <h3>5. Policy Updates</h3>
+        <p>
+          This policy may be updated when website features
+          or data practices change.
+        </p>
+
+        <h3>6. Contact</h3>
+        <p>
+          Privacy enquiries:
+          <a class="email-link"
+             href="mailto:firegaugestudio@gmail.com">
+            firegaugestudio@gmail.com
+          </a>
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMS -->
+
+  <section class="section" id="terms">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">Website Guidelines</span>
+        <h2>Terms & <span class="accent">Conditions</span></h2>
+      </div>
+
+      <div class="legal-content">
+
+        <p>
+          <strong>Last updated: December 1, 2026</strong>
+        </p>
+
+        <h3>1. Website Purpose</h3>
+        <p>
+          This website provides general information about
+          FireGauge, its projects, products and development
+          activities.
+        </p>
+
+        <h3>2. Product Availability</h3>
+        <p>
+          Products identified as planned or under development
+          are not necessarily available for public use.
+          Product descriptions may change during development.
+        </p>
+
+        <h3>3. Intellectual Property</h3>
+        <p>
+          FireGauge branding, original website content and
+          other project materials are protected by applicable
+          intellectual property laws where relevant.
+        </p>
+
+        <h3>4. Acceptable Use</h3>
+        <p>
+          Visitors must not misuse this website, attempt
+          unauthorized access or interfere with its operation.
+        </p>
+
+        <h3>5. Information Accuracy</h3>
+        <p>
+          We aim to keep website information accurate and
+          current. However, project details and development
+          plans may change.
+        </p>
+
+        <h3>6. Contact</h3>
+        <p>
+          Questions about these terms:
+          <a class="email-link"
+             href="mailto:firegaugestudio@gmail.com">
+            firegaugestudio@gmail.com
+          </a>
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          FIRE<span>GAUGE</span>
+        </a>
+
+        <p>
+          Ignite Innovation. Building software,
+          browser technology, artificial intelligence
+          and digital solutions.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="#about">About FireGauge</a>
+        <a href="#products">Our Products</a>
+        <a href="#vision">Vision & Mission</a>
+        <a href="#founder">Founder & CEO</a>
+        <a href="#innovation">Innovation</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Information</h4>
+        <a href="#contact">Contact</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms & Conditions</a>
+        <a href="mailto:firegaugestudio@gmail.com">Email Us</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 FireGauge Studio. All Rights Reserved.
+      <br>
+      Founded by Lakshminarayana Meesala.
+      <br>
+      <span style="color:var(--orange);letter-spacing:2px">
+        IGNITE INNOVATION
+      </span>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  // MOBILE NAVIGATION
+
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+
+  // CLOSE MENU AFTER NAVIGATION
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      menuToggle.textContent = "☰";
+    });
+  });
+
+  // SCROLL REVEAL ANIMATIONS
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+</script>
+
+</body>
+</html>

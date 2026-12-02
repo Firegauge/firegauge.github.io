@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,13 +7,95 @@
   <!-- GOOGLE SITE VERIFICATION -->
   <meta name="google-site-verification" content="EjQmmTT1CUDywiajL5eS5F8VmxXHIGaEm8tpzLJG--g" />
 
-  <title>FIREGAUGE — Ignite Innovation</title>
+  <title>FIREGAUGE — Ignite Innovation | Official Website</title>
 
-  <meta name="description" content="FireGauge is an independent technology brand developing innovative software, browser technology, artificial intelligence and digital solutions.">
-
-  <meta name="keywords" content="FireGauge, FireGauge Browser, FireGauge AI, Technology, Software, Innovation">
+  <meta name="description" content="FireGauge (FireGauge Studio) is an independent technology brand founded by Lakshminarayana Meesala, developing FireGauge Browser, FireGauge AI, FireGauge Universal Download Engine, and innovative software solutions for India and worldwide.">
+  <meta name="keywords" content="FireGauge, FIREGAUGE, FireGauge Studio, FireGauge Browser, FireGauge AI, FireGauge Universal Download Engine, FireGauge Software, Lakshminarayana Meesala, Ignite Innovation, Technology, Software, Innovation">
   <meta name="author" content="Lakshminarayana Meesala">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#08090c">
+
+  <!-- CANONICAL URL -->
+  <link rel="canonical" href="https://firegauge.github.io/" />
+
+  <!-- OPEN GRAPH META TAGS -->
+  <meta property="og:site_name" content="FireGauge" />
+  <meta property="og:title" content="FireGauge — Ignite Innovation" />
+  <meta property="og:description" content="Independent technology brand founded by Lakshminarayana Meesala, developing FireGauge Browser, FireGauge AI, FireGauge Universal Download Engine, and digital solutions." />
+  <meta property="og:url" content="https://firegauge.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- TWITTER CARD META TAGS -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FireGauge — Ignite Innovation" />
+  <meta name="twitter:description" content="Independent technology brand developing FireGauge Browser, FireGauge AI, FireGauge Universal Download Engine, and digital solutions." />
+
+  <!-- STRUCTURED DATA (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://firegauge.github.io/#website",
+        "name": "FireGauge",
+        "alternateName": ["FIREGAUGE", "FireGauge Studio"],
+        "url": "https://firegauge.github.io/",
+        "description": "Ignite Innovation. Independent technology brand developing FireGauge Browser, FireGauge AI, FireGauge Universal Download Engine, and FireGauge Software.",
+        "publisher": {
+          "@id": "https://firegauge.github.io/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://firegauge.github.io/#organization",
+        "name": "FireGauge",
+        "alternateName": ["FIREGAUGE", "FireGauge Studio"],
+        "url": "https://firegauge.github.io/",
+        "logo": "https://firegauge.github.io/assets/firegauge-logo.png",
+        "slogan": "Ignite Innovation",
+        "email": "firegaugestudio@gmail.com",
+        "areaServed": ["IN", "Worldwide"],
+        "founder": {
+          "@type": "Person",
+          "name": "Lakshminarayana Meesala",
+          "jobTitle": "Founder & CEO"
+        },
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "SoftwareApplication",
+              "name": "FireGauge Browser"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "SoftwareApplication",
+              "name": "FireGauge AI"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "SoftwareApplication",
+              "name": "FireGauge Universal Download Engine"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "SoftwareApplication",
+              "name": "FireGauge Software"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <style>
     :root {
@@ -535,16 +616,80 @@
       overflow-wrap: anywhere;
     }
 
-    /* LEGAL */
+    /* MODAL POPUPS FOR LEGAL PAGES */
 
-    .legal-content {
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 17, 0.88);
+      backdrop-filter: blur(14px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
       max-width: 850px;
-      margin: auto;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-backdrop.active .modal-container {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      padding: 24px 30px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 22px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 26px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: var(--orange);
+    }
+
+    .modal-body {
+      padding: 30px;
+      overflow-y: auto;
+      max-height: calc(85vh - 85px);
     }
 
     .legal-content h3 {
-      font-size: 25px;
-      margin: 35px 0 12px;
+      font-size: 18px;
+      margin: 22px 0 8px;
       color: white;
     }
 
@@ -552,10 +697,11 @@
     .legal-content li {
       color: var(--muted);
       font-size: 14px;
+      margin-bottom: 8px;
     }
 
     .legal-content ul {
-      padding-left: 25px;
+      padding-left: 20px;
     }
 
     /* FOOTER */
@@ -584,15 +730,21 @@
       margin-bottom: 15px;
     }
 
-    .footer-column a {
+    .footer-column a, .footer-column button.footer-link-btn {
       display: block;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
       color: var(--muted);
       font-size: 13px;
       margin: 9px 0;
       transition: .3s;
+      padding: 0;
+      font-family: inherit;
     }
 
-    .footer-column a:hover {
+    .footer-column a:hover, .footer-column button.footer-link-btn:hover {
       color: var(--orange);
     }
 
@@ -710,7 +862,6 @@
   <div class="container navbar">
 
     <a href="#home" class="brand" aria-label="FireGauge home">
-      <!-- Add the founder-supplied logo as assets/firegauge-logo.png -->
       <img
         src="assets/firegauge-logo.png"
         alt="FireGauge logo"
@@ -807,9 +958,10 @@
           </h3>
 
           <p>
-            FireGauge is an independent technology brand
-            focused on software development, browser technology,
-            artificial intelligence and digital innovation.
+            FireGauge (also known as FireGauge Studio) is an
+            independent technology brand focused on software
+            development, browser technology, artificial
+            intelligence and digital innovation.
           </p>
 
           <p>
@@ -1040,134 +1192,102 @@
     </div>
   </section>
 
-  <!-- PRIVACY POLICY -->
-
-  <section class="section" id="privacy">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="eyebrow">Legal Information</span>
-        <h2>Privacy <span class="accent">Policy</span></h2>
-      </div>
-
-      <div class="legal-content">
-
-        <p>
-          <strong>Last updated: December 1, 2026</strong>
-        </p>
-
-        <h3>1. Introduction</h3>
-        <p>
-          This Privacy Policy explains the general privacy
-          approach for the FireGauge official website.
-        </p>
-
-        <h3>2. Information Collection</h3>
-        <p>
-          This static website does not intentionally provide
-          account registration, user tracking or a data
-          collection form. If you contact FireGauge by email,
-          information you include in your message will be
-          processed through your email service.
-        </p>
-
-        <h3>3. Cookies</h3>
-        <p>
-          This website does not intentionally use analytics
-          or advertising cookies. Hosting providers and
-          browsers may process technical information as
-          part of delivering website content.
-        </p>
-
-        <h3>4. Third-Party Services</h3>
-        <p>
-          External services, if added in the future, may
-          have their own privacy policies and practices.
-        </p>
-
-        <h3>5. Policy Updates</h3>
-        <p>
-          This policy may be updated when website features
-          or data practices change.
-        </p>
-
-        <h3>6. Contact</h3>
-        <p>
-          Privacy enquiries:
-          <a class="email-link"
-             href="mailto:firegaugestudio@gmail.com">
-            firegaugestudio@gmail.com
-          </a>
-        </p>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- TERMS -->
-
-  <section class="section" id="terms">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="eyebrow">Website Guidelines</span>
-        <h2>Terms & <span class="accent">Conditions</span></h2>
-      </div>
-
-      <div class="legal-content">
-
-        <p>
-          <strong>Last updated: December 1, 2026</strong>
-        </p>
-
-        <h3>1. Website Purpose</h3>
-        <p>
-          This website provides general information about
-          FireGauge, its projects, products and development
-          activities.
-        </p>
-
-        <h3>2. Product Availability</h3>
-        <p>
-          Products identified as planned or under development
-          are not necessarily available for public use.
-          Product descriptions may change during development.
-        </p>
-
-        <h3>3. Intellectual Property</h3>
-        <p>
-          FireGauge branding, original website content and
-          other project materials are protected by applicable
-          intellectual property laws where relevant.
-        </p>
-
-        <h3>4. Acceptable Use</h3>
-        <p>
-          Visitors must not misuse this website, attempt
-          unauthorized access or interfere with its operation.
-        </p>
-
-        <h3>5. Information Accuracy</h3>
-        <p>
-          We aim to keep website information accurate and
-          current. However, project details and development
-          plans may change.
-        </p>
-
-        <h3>6. Contact</h3>
-        <p>
-          Questions about these terms:
-          <a class="email-link"
-             href="mailto:firegaugestudio@gmail.com">
-            firegaugestudio@gmail.com
-          </a>
-        </p>
-
-      </div>
-    </div>
-  </section>
-
 </main>
+
+<!-- PRIVACY POLICY MODAL (11 Points) -->
+<div id="privacyModal" class="modal-backdrop">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3>Privacy <span class="accent">Policy</span></h3>
+      <button class="modal-close" onclick="closeModal('privacyModal')">&times;</button>
+    </div>
+    <div class="modal-body legal-content">
+      <p><strong>Last updated: December 2026</strong></p>
+
+      <h3>1. Non-Tracking Commitment & Information Collection</h3>
+      <p>At FireGauge, safeguarding user privacy and maintaining transparent, non-intrusive data practices are foundational priorities. This static website does not intentionally use behavioral tracking cookies, cross-site ad trackers, fingerprinting scripts, or third-party surveillance analytics. We only receive personal identifiers if you voluntarily initiate contact via email at <a class="email-link" href="mailto:firegaugestudio@gmail.com">firegaugestudio@gmail.com</a>.</p>
+
+      <h3>2. How We Use Information</h3>
+      <p>Any information voluntarily shared with us is processed strictly for legitimate operational purposes, including responding directly to your inquiries and maintaining platform security.</p>
+
+      <h3>3. Zero-Sale Data Commitment</h3>
+      <p>FireGauge does not sell, rent, trade, or monetize your personal data or communication records to third-party advertisers or external marketing agencies under any circumstances.</p>
+
+      <h3>4. Cookies & Local Storage Technologies</h3>
+      <p>This website does not set advertising or tracking cookies. Essential browser session memory may only be used locally on your device to ensure smooth UI interaction.</p>
+
+      <h3>5. AI & Browsing Privacy Standards</h3>
+      <p>FireGauge is committed to privacy-first architecture. Future releases of FireGauge AI, FireGauge Browser, and FireGauge Universal Download Engine are engineered to minimize data retention.</p>
+
+      <h3>6. Data Security & Infrastructure Protection</h3>
+      <p>We employ industry-standard encryption (HTTPS/TLS) and strict access controls to protect communications against unauthorized access.</p>
+
+      <h3>7. Data Retention Policy</h3>
+      <p>We retain voluntarily submitted email correspondence only for as long as necessary to resolve your inquiry or as required by applicable law.</p>
+
+      <h3>8. User Privacy Rights & Contact</h3>
+      <p>You have the right to request access to, correction of, or permanent deletion of any personal communication records. Contact us at <a class="email-link" href="mailto:firegaugestudio@gmail.com">firegaugestudio@gmail.com</a>.</p>
+
+      <h3>9. Children's Privacy</h3>
+      <p>FireGauge services are not directed toward children under the age of 13. We do not knowingly collect personal information from minors.</p>
+
+      <h3>10. International Data Transfers & Governing Law</h3>
+      <p>As a global digital platform spearheaded by Lakshminarayana Meesala, technical data and communications are governed under the laws of the <strong>Republic of India</strong>.</p>
+
+      <h3>11. Updates to This Privacy Policy</h3>
+      <p>FireGauge reserves the right to amend this Privacy Policy as our products evolve. Any updates will be reflected immediately with a December 2026 or later effective date.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TERMS & CONDITIONS MODAL (12 Points) -->
+<div id="termsModal" class="modal-backdrop">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3>Terms & <span class="accent">Conditions</span></h3>
+      <button class="modal-close" onclick="closeModal('termsModal')">&times;</button>
+    </div>
+    <div class="modal-body legal-content">
+      <p><strong>Last updated: December 2026</strong></p>
+
+      <h3>1. Binding Agreement & Eligibility</h3>
+      <p>By accessing our platform, you confirm that you are of legal age in your jurisdiction to form a binding contract. If you do not agree, you must immediately discontinue using our website.</p>
+
+      <h3>2. Comprehensive Intellectual Property & Copyright Protection</h3>
+      <p>All visual designs, user interfaces, source code, brand names, logos, and software architectures displayed are the exclusive intellectual property of FireGauge and its founder Lakshminarayana Meesala, protected under Indian and international copyright laws.</p>
+
+      <h3>3. Scope of Conceptual & Developmental Products</h3>
+      <p>Products showcased (such as FireGauge Browser, FireGauge AI, and Universal Download Engine) are in conceptual or developmental stages. FireGauge makes no binding commitment regarding specific release dates.</p>
+
+      <h3>4. Strict Prohibitions & Acceptable Use Policy</h3>
+      <p>Users are strictly prohibited from engaging in unlawful activities, infringing third-party rights, introducing malware, or attempting unauthorized access to our servers.</p>
+
+      <h3>5. AI & Automated Output Disclaimer</h3>
+      <p>All AI-generated outputs or suggestions are provided for informational purposes only. Users are solely responsible for verifying outputs before relying on them.</p>
+
+      <h3>6. Browser & Download Engine Responsibility</h3>
+      <p>When utilizing browsing or file-downloading technologies, users bear 100% legal responsibility for websites visited and files downloaded. FireGauge acts strictly as a neutral software interface.</p>
+
+      <h3>7. Disclaimer of Warranties ("AS IS" Basis)</h3>
+      <p>All FireGauge websites and interfaces are provided strictly on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, express or implied.</p>
+
+      <h3>8. Maximum Limitation of Liability</h3>
+      <p>To the fullest extent permitted by law, FireGauge and its founder Lakshminarayana Meesala shall not be liable for any direct, indirect, or consequential damages arising from your use of the platform.</p>
+
+      <h3>9. Indemnification</h3>
+      <p>You agree to defend and hold harmless FireGauge and its founder from any claims or expenses arising out of your violation of these Terms.</p>
+
+      <h3>10. External Third-Party Links & Services</h3>
+      <p>Our platform may contain links to third-party sites. FireGauge assumes no responsibility for the content or privacy practices of external entities.</p>
+
+      <h3>11. Governing Law & Dispute Resolution</h3>
+      <p>These Terms shall be governed by and construed in accordance with the applicable laws of the <strong>Republic of India</strong>. Disputes shall be subject to the exclusive jurisdiction of competent courts in India and email contact via <a class="email-link" href="mailto:firegaugestudio@gmail.com">firegaugestudio@gmail.com</a>.</p>
+
+      <h3>12. Severability & Right to Modify</h3>
+      <p>If any provision is held invalid, the remaining provisions remain in full force. FireGauge reserves the right to revise these Terms at any time without prior notice.</p>
+    </div>
+  </div>
+</div>
 
 <!-- FOOTER -->
 
@@ -1200,8 +1320,8 @@
       <div class="footer-column">
         <h4>Information</h4>
         <a href="#contact">Contact</a>
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#terms">Terms & Conditions</a>
+        <button class="footer-link-btn" onclick="openModal('privacyModal')">Privacy Policy</button>
+        <button class="footer-link-btn" onclick="openModal('termsModal')">Terms & Conditions</button>
         <a href="mailto:firegaugestudio@gmail.com">Email Us</a>
       </div>
 
@@ -1247,6 +1367,35 @@
       menuToggle.setAttribute("aria-label", "Open navigation");
       menuToggle.textContent = "☰";
     });
+  });
+
+  // MODAL TOGGLE FUNCTIONS
+  function openModal(modalId) {
+    document.getElementById(modalId).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Close modal when clicking outside content backdrop
+  document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) {
+        backdrop.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // Close modal on ESC key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop').forEach(b => b.classList.remove('active'));
+      document.body.style.overflow = '';
+    }
   });
 
   // SCROLL REVEAL ANIMATIONS
